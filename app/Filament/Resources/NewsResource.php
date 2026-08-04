@@ -19,7 +19,16 @@ class NewsResource extends Resource
     protected static ?string $model = News::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static ?string $navigationLabel = 'Blogs';
+    protected static ?string $modelLabel = 'Blog Post';
+    protected static ?string $pluralModelLabel = 'Blogs';
     public static $navigationOrder = 3;
+
+    // count for navigation models
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
 
     public static function form(Form $form): Form
     {
@@ -52,7 +61,8 @@ class NewsResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->image()
                     ->required()
-                    ->hint('Image must be 370px X 336px'),
+                    ->maxSize(1024)
+                    ->hint('Image must be 370px X 336px, max 1024 KB'),
                 Forms\Components\RichEditor::make('description')
                     ->required()
                     ->placeholder('New Description')
@@ -105,10 +115,5 @@ class NewsResource extends Resource
             'create' => Pages\CreateNews::route('/create'),
             'edit' => Pages\EditNews::route('/{record}/edit'),
         ];
-    }
-
-    public static function shouldRegisterNavigation(): bool
-    {
-        return false;
     }
 }

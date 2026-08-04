@@ -19,27 +19,33 @@
                             <a href="/" class="active">Home<i class="ri-arrow-down-s-line1"></i></a>   
                         </li>
 						 <li class="menu-item-has-children">
-                            <a href="#about">About Us<i class="ri-arrow-down-s-line1"></i></a>   
+                            <a href="{{ route('about') }}">About Us<i class="ri-arrow-down-s-line1"></i></a>
                         </li>
                         <li class="menu-item-has-children">
-                            <a href="#services">Services<i class="ri-arrow-down-s-line1"></i></a>
+                            <a href="/services">Services<i class="ri-arrow-down-s-line1"></i></a>
                         </li>
-                        <li class="menu-item-has-children">
-                            <a href="#cases">Case Studies<i class="ri-arrow-down-s-line1"></i></a>
-                        </li>
-						<li class="menu-item-has-children1">
-                            <a href="#blogs">Blogs<i class="ri-arrow-down-s-line1"></i></a>
+						<li class="menu-item-has-children">
+                            <a href="{{ route('gallery') }}">Gallery<i class="ri-arrow-down-s-line1"></i></a>
                         </li>
 						<li class="menu-item-has-children1">
-                            <a href="#teams">Teams<i class="ri-arrow-down-s-line1"></i></a>
+                            <a href="{{ route('blogs') }}">Blogs<i class="ri-arrow-down-s-line1"></i></a>
                         </li>
-                        <li><a href="#contact">Contact</a></li>
+						<li class="menu-item-has-children1">
+                            <a href="{{ route('teams') }}">Teams<i class="ri-arrow-down-s-line1"></i></a>
+                        </li>
+						<li class="menu-item-has-children1">
+                            <a href="{{ route('library') }}">Library<i class="ri-arrow-down-s-line1"></i></a>
+                        </li>
+						<li class="menu-item-has-children1">
+                            <a href="{{ route('career') }}">Career<i class="ri-arrow-down-s-line1"></i></a>
+                        </li>
+                        <li><a href="{{ route('contact') }}">Contact</a></li>
                     </ul>
                 </nav>
             </div>
             <div class="other-options d-flex flex-wrap align-items-center justify-content-end">
                 <div class="option-item d-lg-block d-none">
-                    <a href="#contact" class="btn style-one d-inline-flex align-items-center">
+                    <a href="/contact" class="btn style-one d-inline-flex align-items-center">
                         <span
                             class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img
                                 src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon"></span>

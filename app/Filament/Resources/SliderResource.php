@@ -41,13 +41,14 @@ class SliderResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
-                    ->image()    
+                    ->image()
                     ->required()
                     ->disk('public')
                     ->directory('sliders')
                     ->visibility('public')
                     ->openable()
-                    ->hint("Image must be 1920px X 820px")
+                    ->maxSize(1024)
+                    ->hint("Image must be 1920px X 820px, max 1024 KB")
                     
 
             ]);

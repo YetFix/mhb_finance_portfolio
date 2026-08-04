@@ -116,70 +116,11 @@
                             </div>
                         </div>
                         <div class="row justify-content-center">
-                            <div class="col-xxl-3 col-lg-4 col-md-6">
-                                <div class="service-card style-two position-relative z-1 round-20 mb-30" data-cue="anim-left" data-duration="500">
-                                    <img src="{{ asset('frontend/assets/img/services/account-maintenance.svg') }}" alt="Icon">
-                                    <h3 class="fs-24"><a href="#" class="text-title link-hover-primary transition">Accounting Services</a></h3>
-                                    <ul class="feature-list style-one list-unstyled">
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Bookkeeping</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Financial Reporting</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Payroll Management</li>
-                                    </ul>
-                                    <a href="#" class="btn style-one d-inline-flex align-items-center">
-                                        <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                        <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Discover More</span>
-                                        <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                    </a>
+                            @foreach ($services as $service)
+                                <div class="col-xxl-3 col-lg-4 col-md-6">
+                                    @include('frontend.partials.service-card', ['service' => $service])
                                 </div>
-                            </div>
-                            <div class="col-xxl-3 col-lg-4 col-md-6">
-                               <div class="service-card style-two position-relative z-1 round-20 mb-30" data-cue="anim-top" data-duration="500" data-delay="200">
-                                    <img src="{{ asset('frontend/assets/img/services/online-tax.svg') }}" alt="Icon">
-                                    <h3 class="fs-24"><a href="#" class="text-title link-hover-primary transition">Tax Services</a></h3>
-                                    <ul class="feature-list style-one list-unstyled">
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Corporate Tax Filing</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">VAT & Sales Tax Support</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Tax Advisory & Planning</li>
-                                    </ul>
-                                    <a href="#" class="btn style-one d-inline-flex align-items-center">
-                                        <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                        <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Discover more</span>
-                                        <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-xxl-3 col-lg-4 col-md-6">
-                                <div class="service-card style-two position-relative z-1 round-20 mb-30" data-cue="anim-top" data-duration="500" data-delay="300">
-                                    <img src="{{ asset('frontend/assets/img/services/audit.svg') }}" alt="Icon">
-                                    <h3 class="fs-24"><a href="#" class="text-title link-hover-primary transition">Audit & Assurance</a></h3>
-                                    <ul class="feature-list style-one list-unstyled">
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Internal & External Audits</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Risk Assessments</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Compliance Reviews</li>
-                                    </ul>
-                                    <a href="#" class="btn style-one d-inline-flex align-items-center">
-                                        <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                        <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Discover more</span>
-                                        <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-xxl-3 col-lg-4 col-md-6">
-                                <div class="service-card style-two position-relative z-1 round-20 mb-30" data-cue="anim-left" data-duration="500" data-delay="400">
-                                    <img src="{{ asset('frontend/assets/img/services/consultant.svg') }}" alt="Icon">
-                                    <h3 class="fs-24"><a href="#" class="text-title link-hover-primary transition">Finance Consulting</a></h3>
-                                    <ul class="feature-list style-one list-unstyled">
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Financial Strategy</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Startup Advisory</li>
-                                        <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Budgeting & Forecasting</li>
-                                    </ul>
-                                    <a href="#" class="btn style-one d-inline-flex align-items-center">
-                                        <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                        <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Discover more</span>
-                                        <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                     <!-- Service Section End -->
@@ -365,7 +306,7 @@
                                     </div>
                                     <div class="wh-quote-box bg_secondary">
                                         <h4 class="fs-24">"MhbCon saved us TK805K in taxes and answered every question within hours—worth every penny!"</h4>
-                                        <span class="position-relative text-title">Carl Norrell</span>
+                                       
                                     </div>
                                 </div>
                             </div>

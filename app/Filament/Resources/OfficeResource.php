@@ -45,6 +45,8 @@ class OfficeResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->image()
+                    ->maxSize(1024)
+                    ->hint('Max file size: 1024 KB (1 MB)')
             ]);
     }
 
@@ -91,10 +93,5 @@ class OfficeResource extends Resource
             'create' => Pages\CreateOffice::route('/create'),
             'edit' => Pages\EditOffice::route('/{record}/edit'),
         ];
-    }
-
-    public static function shouldRegisterNavigation(): bool
-    {
-        return false;
     }
 }

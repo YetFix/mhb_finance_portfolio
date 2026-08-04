@@ -17,7 +17,7 @@
             if (b) {
                 var d = b.createElement('script');
                 d.innerHTML =
-                    "window.__CF$cv$params={r:'9bb736d57fee2508',t:'MTc2Nzk5NjA5Ng=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                    "window.__CF$cv$params={r:'9bb736d57fee2508',t:'MTc2Nzk5NjA5Ng=='};var a=document.createElement('script');a.src='';document.getElementsByTagName('head')[0].appendChild(a);";
                 b.getElementsByTagName('head')[0].appendChild(d)
             }
         }

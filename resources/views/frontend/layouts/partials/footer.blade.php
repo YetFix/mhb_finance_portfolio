@@ -17,11 +17,14 @@
                           <h3 class="footer-widget-title fs-24 text-white mb-20">Quick Links</h3>
                           <ul class="footer-menu style-one list-unstyled mb-0">
                               <li class="d-block fs-xxl-18"><a href="/">Home</a></li>
-                              <li class="d-block fs-xxl-18"><a href="#about">About Us</a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('about') }}">About Us</a></li>
                               <li class="d-block fs-xxl-18"><a href="#services">Services</a></li>
                               <li class="d-block fs-xxl-18"><a href="#cases">Case Studies</a></li>
-                              <li class="d-block fs-xxl-18"><a href="#blogs">Blog </a></li>
-                              <li class="d-block fs-xxl-18"><a href="#contact">Contact</a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('gallery') }}">Gallery</a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('blogs') }}">Blog </a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('library') }}">Library</a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('career') }}">Career</a></li>
+                              <li class="d-block fs-xxl-18"><a href="{{ route('contact') }}">Contact</a></li>
                 
                           </ul>
                       </div>

@@ -41,9 +41,10 @@ class TeamResource extends Resource
                 ->required()
                 ->maxLength(255),
               Forms\Components\FileUpload::make('image')
-                ->image() 
+                ->image()
                 ->required()
-                ->hint("Image must be 330px X 410 px")    
+                ->maxSize(1024)
+                ->hint("Image must be 330px X 410 px, max 1024 KB")
 
             ]);
     }
