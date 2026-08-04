@@ -8,4 +8,4 @@
 <link rel="stylesheet" href="{{asset('frontend/assets/css/responsive.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/assets/css/dark-theme.css')}}">
 
-<link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+<link rel="stylesheet" href="{{asset('frontend/assets/css/toastr.min.css')}}">

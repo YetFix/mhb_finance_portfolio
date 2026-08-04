@@ -7,11 +7,15 @@ use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Forms\Set;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ServiceResource extends Resource
 {
@@ -41,7 +45,24 @@ class ServiceResource extends Resource
                     ->visibility('public')
                     ->openable()
                     ->maxSize(1024)
-                    ->hint('Max file size: 1024 KB (1 MB)'),
+                    ->hint('Max file size: 1024 KB (1 MB)')
+                    ->hintAction(
+                        Forms\Components\Actions\Action::make('generateRandomIcon')
+                            ->label('Generate Random Icon')
+                            ->icon('heroicon-m-sparkles')
+                            ->action(function (Set $set) {
+                                $presetIcons = collect(File::files(public_path('frontend/assets/img/services')))
+                                    ->filter(fn ($file) => $file->getExtension() === 'svg')
+                                    ->values();
+
+                                $chosen = $presetIcons->random();
+                                $path = 'services/' . Str::uuid() . '.svg';
+
+                                Storage::disk('public')->put($path, File::get($chosen->getPathname()));
+
+                                $set('icon', [(string) Str::uuid() => $path]);
+                            }),
+                    ),
                 Forms\Components\Textarea::make('features')
                     ->required()
                     ->rows(4)

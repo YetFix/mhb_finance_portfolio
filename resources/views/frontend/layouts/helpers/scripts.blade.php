@@ -43,6 +43,7 @@
         }
     })();
 </script>
-<!-- Laravel toastr script -->
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+<!-- Laravel toastr script (requires jQuery) -->
+<script src="{{asset('frontend/assets/js/jquery.min.js')}}"></script>
+<script src="{{asset('frontend/assets/js/toastr.min.js')}}"></script>
 {!! Toastr::message() !!}
