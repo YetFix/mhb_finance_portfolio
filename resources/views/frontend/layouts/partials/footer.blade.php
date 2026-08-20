@@ -47,10 +47,10 @@
               </div>
               <div class="row ">
                   <div class="col-md-7 pe-xxl-0">
-                      <a href="/" class="logo-text text-white reveal-text-left transition">MhbCon</a>
+                      <a href="/" class="logo-text text-white reveal-text-left transition">MHBCon</a>
                   </div>
                   <div class="col-xl-4 offset-xxl-1 col-md-5 ps-xxl-4">
-                      <p class="text-gray fs-xxl-18 mb-25">MhbCon is a trusted accounting and management consulting firm
+                      <p class="text-gray fs-xxl-18 mb-25">MHBCon is a trusted accounting and management consulting firm
                           helping businesses grow with clarity and control.</p>
                       <ul class="social-profile style-one list-unstyled mb-0">
                           <li><a href="https://www.facebook.com/" target="_blank"
@@ -73,7 +73,7 @@
               <div class="row align-items-center">
                   <div class="col-md-7 pe-md-0 mb-sm-10">
                       <p class="copyright-text fs-xxl-18 text-md-start text-center text-gray mb-0"><i
-                              class="ri-copyright-line"></i><span class="text_secondary ms-1">MhbCon</span> is
+                              class="ri-copyright-line"></i><span class="text_secondary ms-1">MHBCon</span> is
                           Design and Developed By <a href="https://yetfix.com" target="_blank"
                               class="text_secondary link-hover-white">Yetfix Limited</a></p>
                   </div>

@@ -16,7 +16,7 @@
                                                 <p class="text-gray fs-xxl-18 mb-0">85+ businesses are trusting us.</p>
                                             </div>
                                             <div class="hero-para position-relative" data-cue="slideInRight" data-delay="550" data-duration="800">
-                                                <p class="fs-xxl-18 text-gray mb-45">MhbCon provides tailored accounting, tax planning, and audit services to help businesses save money, stay compliant, and achieve financial success.</p>
+                                                <p class="fs-xxl-18 text-gray mb-45">MHBCon provides tailored accounting, tax planning, and audit services to help businesses save money, stay compliant, and achieve financial success.</p>
                                                 <a href="#services" class="btn style-two d-inline-flex align-items-center">
                                                     <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon"></span>
                                                     <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Explore Services</span>
@@ -31,7 +31,7 @@
                                         <div class="col-xl-8 col-md-8 mb-sm-20">
                                             <ul class="contact-info list-unstyled d-flex flex-column mb-0" data-cue="slideInUp" data-delay="400" data-duration="800">
                                                 <li class="fs-24"><a href="tel:01719336566" class="contact-num fw-bold text_secondary link-hover-secondary d-inline-block">+880-1719336566</a></li>
-                                                <li class="fs-xxl-18 d-inline-block"><a href="#" class="contact-mail fw-semibold text-white hover-text-secondary d-inline-block">business<span class="text_secondary">@</span>mhbCon.com</a></li>
+                                                <li class="fs-xxl-18 d-inline-block"><a href="#" class="contact-mail fw-semibold text-white hover-text-secondary d-inline-block">business<span class="text_secondary">@</span>mhbcon.com</a></li>
                                                 <li class="d-inline-block text-gray fs-xxl-18">Sun–Thr, 9:00am–6:00pm</li>
                                             </ul>
                                         </div>
@@ -214,7 +214,7 @@
                             <div class="row">
                                 <div class="col-xl-10 offset-xl-1">
                                     <h2 class="section-title style-two fw-semibold text-center reveal-text-bottom mb-35 px-xxl-5 mx-xxl-5">
-                                    How MhbCon <span class="position-relative z-1">Helped Clients</span> Overcome Challenges and Achieve Remarkable Results
+                                    How MHBCon <span class="position-relative z-1">Helped Clients</span> Overcome Challenges and Achieve Remarkable Results
                                     </h2>
                                 </div>
                             </div>
@@ -302,10 +302,10 @@
                                             <li class="position-relative fs-xxl-18 text-gray"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Real Time Financial Reporting</li>
                                             <li class="position-relative fs-xxl-18 text-gray"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">Dedicated Client Support</li>
                                         </ul>
-                                        <span class="vertical-text font-secondary fw-bold position-absolute">Why Choose MhbCon</span>
+                                        <span class="vertical-text font-secondary fw-bold position-absolute">Why Choose MHBCon</span>
                                     </div>
                                     <div class="wh-quote-box bg_secondary">
-                                        <h4 class="fs-24">"MhbCon saved us TK805K in taxes and answered every question within hours—worth every penny!"</h4>
+                                        <h4 class="fs-24">"MHBCon saved us TK805K in taxes and answered every question within hours—worth every penny!"</h4>
                                        
                                     </div>
                                 </div>
