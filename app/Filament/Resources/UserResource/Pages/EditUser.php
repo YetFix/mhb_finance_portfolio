@@ -13,7 +13,7 @@ class EditUser extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            Actions\DeleteAction::make()->hidden(fn () => $this->getRecord()->is(auth()->user())),
         ];
     }
     protected function getRedirectUrl():string

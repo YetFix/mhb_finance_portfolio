@@ -1,36 +1,18 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en" class="theme-light">
     <head>
         <!-- Required meta tags -->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         
+        @include('frontend.partials.seo')
+
         <!-- Link of CSS files -->
         @include('frontend.layouts.helpers.css')
-        
-        <title>MhbCon – Accounting & Management Consulting </title>
-        <link rel="icon" type="image/png" href="{{ asset('frontend/assets/img/logos/logo_1.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('frontend/assets/img/logos/favicon-64.png') }}">
+        @stack('head')
     </head>
     <body>
-
-       <!--  Preloader Start -->
-        <div class="preloader-area" id="preloader">
-            <div class="spinner">
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
-        </div>
-        <!--  Preloader End -->
-
-
-        <!-- Custom Cursor -->
-        <div class="cursor">
-            <span class="cursor-text d-flex flex-column align-items-center justify-content-center rounded-circle bg-white text-title fs-14 fw-semibold"></span>
-        </div>
-        <div class="cursor-inner"></div>
 
         <div id="smooth-wrapper">
             <div id="smooth-content">
@@ -57,5 +39,6 @@
         </div>
 
         <!-- Link of JS files -->
-       @include('frontend.layouts.helpers.scripts')
+        @include('frontend.layouts.helpers.scripts')
+    </body>
 </html>

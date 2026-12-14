@@ -33,14 +33,16 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false, // nothing is served from the private disk; avoids a misleading 403 on missing /storage files
             'throw' => false,
             'report' => false,
         ],
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // Shared hosting without a terminal can't create the public/storage symlink, so there
+            // PUBLIC_STORAGE_ROOT points uploads straight at a real public_html/storage folder.
+            'root' => env('PUBLIC_STORAGE_ROOT', storage_path('app/public')),
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
             'throw' => false,

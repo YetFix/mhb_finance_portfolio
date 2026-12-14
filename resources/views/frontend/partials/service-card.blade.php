@@ -1,16 +1,32 @@
-<div class="service-card style-two position-relative z-1 round-20 mb-30" data-cue="anim-left" data-duration="500">
-    <img src="{{ asset('storage/' . $service->icon) }}" alt="{{ $service->title }}">
-    <h3 class="fs-24"><a href="{{ route('services') }}" class="text-title link-hover-primary transition">{{ $service->title }}</a></h3>
-    @if (count($service->features_list))
-        <ul class="feature-list style-one list-unstyled">
-            @foreach ($service->features_list as $feature)
-                <li class="position-relative fs-xxl-18"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">{{ $feature }}</li>
-            @endforeach
-        </ul>
-    @endif
-    <a href="{{ route('services') }}" class="btn style-one d-inline-flex align-items-center">
-        <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-        <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Discover More</span>
-        <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-    </a>
-</div>
+@php
+    $features = $service->features_list;
+    $preview = array_slice($features, 0, 3);
+    $more = count($features) - count($preview);
+    $url = route('services.show', $service);
+@endphp
+<article class="svc-card w-100 mb-30">
+    <div class="svc-card__head">
+        @isset($number)
+            <span class="svc-card__num">{{ str_pad($number, 2, '0', STR_PAD_LEFT) }}</span>
+        @endisset
+        <h3 class="svc-card__title"><a href="{{ $url }}" class="stretched-link">{{ $service->title }}</a></h3>
+        @if ($service->tagline)
+            <p class="svc-card__tagline mb-0">{{ $service->tagline }}</p>
+        @endif
+    </div>
+    <div class="svc-card__body">
+        @if (count($preview))
+            <ul class="svc-card__list list-unstyled mb-0">
+                @foreach ($preview as $feature)
+                    <li>{{ $feature }}</li>
+                @endforeach
+            </ul>
+        @endif
+        <div class="svc-card__foot">
+            <span class="svc-card__link">View service <i class="ri-arrow-right-line"></i></span>
+            @if ($more > 0)
+                <span class="svc-card__more">+{{ $more }} more</span>
+            @endif
+        </div>
+    </div>
+</article>

@@ -1,30 +1,46 @@
 @extends('frontend.layouts.master')
+@section('title', 'Career | ' . config('company.full_name'))
+@section('meta_description', 'Current job openings at MHBCon – Business Consultancy, Dhaka. Download the circular and apply.')
 @section('content')
-    @include('frontend.partials.breadcrumb', ['title' => 'Career', 'bg' => 'br-8.jpg'])
+    @include('frontend.partials.breadcrumb', ['title' => 'Career', 'bg' => 'br-8.webp'])
 
     <!-- Career Section Start -->
-    <div class="container style-one pt-120 pb-120">
+    <section class="container style-one pt-120 pb-120">
+        @include('frontend.partials.section-head', [
+            'eyebrow' => 'Careers',
+            'title' => 'Grow your career <em>with us</em>',
+            'lead' => 'Join a team that turns complex financial and regulatory matters into clear, practical business solutions.',
+        ])
         <div class="row justify-content-center">
             <div class="col-xl-9">
                 @forelse ($careers as $career)
-                    <div class="case-card style-two bg-white round-20 p-4 mb-25 d-flex flex-wrap align-items-center justify-content-between">
-                        <div>
-                            <h3 class="fs-24 mb-8">{{ $career->title }}</h3>
-                            @if ($career->deadline)
-                                <p class="fs-xxl-18 text-title mb-0">Application Deadline: {{ $career->deadline->format('d M, Y') }}</p>
-                            @endif
+                    @php($closed = $career->deadline && $career->deadline->endOfDay()->isPast())
+                    <article @class(['jb-row', 'jb-row--closed' => $closed])>
+                        <div class="jb-row__main">
+                            <h3 class="jb-row__title">{{ $career->title }}</h3>
+                            <ul class="jb-row__meta">
+                                <li class="jb-row__status"><span class="jb-row__dot"></span>{{ $closed ? 'Applications closed' : 'Accepting applications' }}</li>
+                                @if ($career->deadline)
+                                    <li><i class="ri-calendar-line"></i> Apply by {{ $career->deadline->format('d M Y') }}
+                                        @if (! $closed)
+                                            @php($days = (int) now()->startOfDay()->diffInDays($career->deadline->startOfDay()))
+                                            <span class="jb-row__left">· {{ $days === 0 ? 'last day' : $days . ' ' . \Illuminate\Support\Str::plural('day', $days) . ' left' }}</span>
+                                        @endif
+                                    </li>
+                                @endif
+                            </ul>
                         </div>
-                        <a href="{{ asset('storage/' . $career->circular) }}" target="_blank" class="btn style-one d-inline-flex align-items-center">
-                            <span class="btn-icon-one d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                            <span class="btn-text fw-bold d-flex flex-column align-items-center justify-content-center transition">Download Circular</span>
-                            <span class="btn-icon-two d-flex flex-column align-items-center justify-content-center rounded-circle transition"><img src="{{ asset('frontend/assets/img/icons/right-arrow.svg') }}" alt="Icon" class="d-block mx-auto"></span>
-                        </a>
-                    </div>
+                        <a href="{{ asset('storage/' . $career->circular) }}" target="_blank" rel="noopener" class="jb-row__btn">View circular <i class="ri-arrow-right-up-line"></i></a>
+                    </article>
                 @empty
-                    <p class="fs-xxl-18 text-title text-center mb-0">No open positions at the moment. Please check back later.</p>
+                    <div class="ui-card empty-state">
+                        <span class="ui-icon"><i class="ri-briefcase-4-line"></i></span>
+                        <h3>No open positions right now</h3>
+                        <p class="text-para mb-0">Please check back later.</p>
+                    </div>
                 @endforelse
             </div>
         </div>
-    </div>
+    </section>
     <!-- Career Section End -->
 @endsection

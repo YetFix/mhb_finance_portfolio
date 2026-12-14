@@ -1,25 +1,40 @@
 @extends('frontend.layouts.master')
+@section('title', 'Gallery | ' . config('company.full_name'))
+@section('meta_description', 'Photos from MHBCon\'s work, client meetings and events.')
 @section('content')
-    @include('frontend.partials.breadcrumb', ['title' => 'Gallery', 'bg' => 'br-3.jpg'])
+    @include('frontend.partials.breadcrumb', ['title' => 'Gallery', 'bg' => 'br-3.webp'])
 
     <!-- Gallery Section Start -->
-    <div class="container style-one pt-120 pb-120">
-        <div class="row justify-content-center">
+    <section class="container style-one pt-120 pb-120">
+        @include('frontend.partials.section-head', [
+            'eyebrow' => 'Gallery',
+            'title' => 'Moments from <em>our work</em>',
+        ])
+        <div class="row g-4 justify-content-center">
             @forelse ($galleries as $item)
-                <div class="col-xxl-3 col-lg-4 col-md-6 mb-30">
-                    <a href="{{ asset('storage/' . $item->image) }}" data-fslightbox="gallery" class="case-img img-container position-relative hover-text-target overflow-hidden round-20 d-block" data-cursor-text="View">
-                        <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}" class="round-20 w-100 h-100 object-fit-cover">
+                <div class="col-lg-4 col-sm-6">
+                    <a href="{{ asset('storage/' . $item->image) }}" data-fslightbox="gallery" class="gl-tile" aria-label="{{ $item->title ?: 'View image' }}">
+                        <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title ?? '' }}" loading="lazy">
+                        <span class="gl-tile__zoom" aria-hidden="true"><i class="ri-zoom-in-line"></i></span>
                         @if ($item->title)
-                            <span class="case-category d-inline-block position-absolute round-oval transition">{{ $item->title }}</span>
+                            <span class="gl-tile__caption">{{ $item->title }}</span>
                         @endif
                     </a>
                 </div>
             @empty
-                <div class="col-12 text-center">
-                    <p class="fs-xxl-18 text-title mb-0">No gallery images have been added yet.</p>
+                <div class="col-12">
+                    <div class="ui-card empty-state">
+                        <span class="ui-icon"><i class="ri-image-line"></i></span>
+                        <h3>No photos yet</h3>
+                    </div>
                 </div>
             @endforelse
         </div>
-    </div>
+        @include('frontend.partials.pagination', ['paginator' => $galleries])
+    </section>
     <!-- Gallery Section End -->
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('frontend/assets/js/fslightbox.js') }}" defer></script>
+@endpush

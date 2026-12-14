@@ -123,4 +123,11 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    | Admin panel access (comma-separated emails; empty = any user) and seed credentials.
+    */
+    'admin_emails' => array_values(array_filter(array_map('trim', explode(',', (string) env('ADMIN_EMAILS', ''))))),
+    'admin_email' => env('ADMIN_EMAIL', 'admin@mhbcon.com'),
+    'admin_password' => env('ADMIN_PASSWORD'),
+
 ];

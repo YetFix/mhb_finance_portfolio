@@ -3,84 +3,70 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ContactResource\Pages;
-use App\Filament\Resources\ContactResource\RelationManagers;
 use App\Models\Contact;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ContactResource extends Resource
 {
     protected static ?string $model = Contact::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office';
-    protected static ?string $navigationLabel = 'Head Office';
-    public static $navigationOrder = 1;
+
+    protected static ?string $navigationGroup = 'Company';
+
+    protected static ?string $navigationLabel = 'Head office';
+
+    protected static ?string $modelLabel = 'Head office';
+
+    protected static ?int $navigationSort = 1;
+
+    public static function canCreate(): bool
+    {
+        return Contact::count() === 0;
+    }
 
     public static function form(Form $form): Form
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('address')
-                    ->placeholder('13/20,Badda,Dhaka')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('email')
-                    ->email()
-                    ->placeholder('info@company.com')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('phone')
-                    ->placeholder('+8801681046437')
-                    ->required()
-                    ->maxLength(255),
-            ]);
+        return $form->schema([
+            Forms\Components\Section::make('Contact details')
+                ->description('Shown on the Contact page and in the website contact panel.')
+                ->schema([
+                    Forms\Components\TextInput::make('address')
+                        ->required()
+                        ->maxLength(255)
+                        ->prefixIcon('heroicon-m-map-pin')
+                        ->columnSpanFull(),
+                    Forms\Components\TextInput::make('email')
+                        ->email()
+                        ->required()
+                        ->maxLength(255)
+                        ->prefixIcon('heroicon-m-envelope'),
+                    Forms\Components\TextInput::make('phone')
+                        ->tel()
+                        ->required()
+                        ->maxLength(255)
+                        ->prefixIcon('heroicon-m-phone'),
+                ])
+                ->columns(2),
+        ]);
     }
-    public static function canCreate(): bool
-    {
-        if(Contact::count()>0){
-            return false;
-        }else{
-            return true;
-        }
-       
-    }
+
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('address')
-                ->searchable(),
-            Tables\Columns\TextColumn::make('email')
-                ->searchable(),
-            Tables\Columns\TextColumn::make('phone')
-                ->searchable(),
-            
+                Tables\Columns\TextColumn::make('address')->icon('heroicon-m-map-pin')->wrap(),
+                Tables\Columns\TextColumn::make('email')->icon('heroicon-m-envelope')->copyable(),
+                Tables\Columns\TextColumn::make('phone')->icon('heroicon-m-phone')->copyable(),
             ])
-            ->filters([
-                //
-            ])
+            ->paginated(false)
             ->actions([
-                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
             ]);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array

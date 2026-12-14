@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
     
-         User::factory()->create([
+        User::factory()->create([
             'name' => 'MHBCon',
-            'email' => 'admin@mhbcon.com',
-            'password' => 'MHBCon@_123',
+            'email' => config('app.admin_email'),
+            'password' => config('app.admin_password') ?: throw new \RuntimeException('Set ADMIN_PASSWORD in .env before seeding.'),
         ]);
     }
 }

@@ -8,8 +8,9 @@ class TeamObserver
 {
     public function saved(Team $team): void
     {
-        if ($team->getOriginal('image')) {
-             Storage::disk('public')->delete($team->getOriginal('image'));
+        $originalImage = $team->getOriginal('image');
+        if ($originalImage && $originalImage !== $team->image) {
+            Storage::disk('public')->delete($originalImage);
         }
     }
  

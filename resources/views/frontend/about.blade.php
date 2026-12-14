@@ -1,54 +1,85 @@
 @extends('frontend.layouts.master')
+@section('title', 'About Us – ' . config('company.full_name'))
+@section('meta_description', 'Who we are: a Chartered Accountant-led business consultancy in Motijheel, Dhaka, helping companies, entrepreneurs and organisations stay compliant and grow.')
 @section('content')
-    @include('frontend.partials.breadcrumb', ['title' => 'About Us', 'bg' => 'br-1.jpg'])
+    @include('frontend.partials.breadcrumb', ['title' => 'About Us', 'bg' => 'br-1.webp'])
+
+    @php
+        $company = config('company');
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $img = fn ($path, $fallback) => $path && $disk->exists($path) ? asset('storage/' . $path) : asset('frontend/assets/img/about/' . $fallback);
+    @endphp
 
     <!-- About Section Start -->
-    <div class="about-area style-two pt-115 pb-90">
+    <section class="about-area style-two pt-115 pb-90">
         <div class="container style-one">
-            <h2 class="section-title style-two fw-semibold text-center reveal-text-bottom mb-45">{{ $about->heading }}</h2>
-            <div class="row align-items-stretch">
-                <div class="col-xl-6 mb-30">
-                    <div class="about-content bg-white round-20">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="about-card style-one round-10 bg-albastor mb-25">
-                                    <h3 class="fs-24 mb-12">Our Mission</h3>
-                                    <p class="fs-xxl-18 mb-0">{{ $about->mission }}</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-card style-one round-10 bg_secondary mb-25">
-                                    <h3 class="fs-24 mb-12">Our Vision</h3>
-                                    <p class="fs-xxl-18 text-title mb-0">{{ $about->vision }}</p>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="features-wrap d-flex flex-wrap align-items-center mb-25">
-                                    <div class="feature-img round-15">
-                                        <img src="{{ asset('storage/' . $about->feature_image) }}" alt="Image" class="round-15">
-                                    </div>
-                                    <div class="feature-info">
-                                        <h3 class="fs-24">{{ $about->feature_title }}</h3>
-                                        <ul class="feature-list style-one list-unstyled">
-                                            @foreach ($about->features_list as $feature)
-                                                <li class="fs-xxl-18 position-relative"><img src="{{ asset('frontend/assets/img/icons/check.svg') }}" alt="Icon" class="position-absolute start-0">{{ $feature }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+            @include('frontend.partials.intro-block', ['text' => $about->heading ?? ($company['about'] . ' ' . $company['about_more'])])
+            @include('frontend.partials.about-overview', [
+                'cards' => [
+                    ['title' => 'Our Mission', 'text' => $about->mission ?? $company['objective']],
+                    ['title' => 'Our Vision', 'text' => $about->vision ?? $company['slogan'], 'mint' => true],
+                ],
+                'listTitle' => $about->feature_title ?? 'Our Commitment',
+                'list' => $about ? $about->features_list : $company['commitments'],
+                'listImage' => $img($about->feature_image ?? null, 'about-img-2.webp'),
+                'sideHeading' => $about->side_heading ?? $company['motto'],
+                'sideImage' => $img($about->side_image ?? null, 'about-img-4.webp'),
+            ])
+        </div>
+    </section>
+    <!-- About Section End -->
+
+    <!-- Why MHBCon Start -->
+    <section class="container style-one pb-90" id="why-mhbcon">
+        @include('frontend.partials.section-head', [
+            'eyebrow' => 'Why MHBCon',
+            'title' => 'One partner for your <em>numbers</em> and compliance',
+            'lead' => $company['service_line'] . ', under one professional platform.',
+        ])
+        @include('frontend.partials.why-grid', ['cols' => 3])
+    </section>
+    <!-- Why MHBCon End -->
+
+    @include('frontend.partials.philosophy-section', ['sectionId' => 'philosophy'])
+
+    <!-- Who We Serve Start -->
+    @include('frontend.partials.audiences-section', ['sectionId' => 'who-we-serve', 'class' => 'aud-area--inline'])
+    <!-- Who We Serve End -->
+
+    <!-- Commitment & Leadership Start -->
+    <section class="container style-one pt-30 pb-120">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7 d-flex">
+                <div class="ui-card ui-card--mint w-100">
+                    @include('frontend.partials.section-head', [
+                        'eyebrow' => $company['commitment_values'],
+                        'title' => 'Our <em>commitment</em>',
+                        'align' => 'start',
+                        'class' => 'mb-20',
+                    ])
+                    <p class="text-title mb-20">{{ $company['commitment_text'] }} We are committed to delivering:</p>
+                    <ul class="check-list check-list--2 commitment-list">
+                        @foreach ($company['commitments'] as $item)
+                            <li>{{ $item }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-5 d-flex">
+                <div class="ui-card ui-card--dark w-100 d-flex flex-column">
+                    <span class="eyebrow align-self-start">Leadership</span>
+                    <div class="d-flex align-items-center gap-3 mb-20">
+                        <span class="leader-avatar">{{ collect(explode(' ', \Illuminate\Support\Str::before($company['ceo']['name'], ',')))->reject(fn ($w) => str_ends_with($w, '.'))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}</span>
+                        <div>
+                            <h3 class="mb-1">{{ $company['ceo']['name'] }}</h3>
+                            <p class="mb-0 text-gray">{{ $company['ceo']['title'] }} · {{ $company['ceo']['role'] }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="col-xl-6 mb-30">
-                    <div class="about-img-wrap position-relative z-1 h-100 overflow-hidden bg_primary">
-                        <h3 class="text-white fs-24 fw-bold mb-32">{{ $about->side_heading }}</h3>
-                        <img src="{{ asset('storage/' . $about->side_image) }}" alt="Image" class="about-img move-left-two">
-                        <img src="{{ asset('frontend/assets/img/about/logo-text.png') }}" alt="Image" class="logo-text position-absolute bottom-0 end-0 z-n1">
-                    </div>
+                    <blockquote class="leader-quote">“{{ $company['motto'] }}”</blockquote>
+                    <a href="{{ route('contact') }}" class="link-arrow mt-auto">Book a consultation <i class="ri-arrow-right-line"></i></a>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- About Section End -->
+    </section>
+    <!-- Commitment & Leadership End -->
 @endsection

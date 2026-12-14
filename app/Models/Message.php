@@ -11,7 +11,8 @@ class Message extends Model
         'phone',
         'address',
         'service',
-        'message'
+        'message',
+        'status',
     ];
 
 }
