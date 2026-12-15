@@ -92,6 +92,7 @@ The test content has been removed, so these pages show "nothing yet" until fille
 - **Blogs:** articles
 - **Careers:** job title, deadline and circular PDF
 - **Library:** documents
+- **Popup banner:** an occasional home page pop-up (offer, holiday greeting). Best size 1080 × 1080 px; switch it on or off with the toggle in the list
 - **Offices:** branch offices, which appear on Contact
 - **Contact:** check the email, phone and address. The Contact page shows this email first.
 

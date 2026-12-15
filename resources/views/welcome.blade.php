@@ -181,4 +181,6 @@
                     <!-- Why Choose Us Section End -->
 
                     @include('frontend.partials.contact-section', ['sectionId' => 'contact'])
+
+                    @includeWhen($banner, 'frontend.partials.popup-banner')
 @endsection

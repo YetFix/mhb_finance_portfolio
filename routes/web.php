@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\News;
 use App\Models\Career;
 use App\Models\Library;
+use App\Models\Banner;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ use Brian2694\Toastr\Facades\Toastr;
 
 Route::get('/', function () {
     $services = Service::ordered()->get();
-    return view('welcome',compact('services'));
+    $banner = Banner::current();
+    return view('welcome',compact('services', 'banner'));
 })->name('home');
 
 Route::get('/contact',function(){

@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\About;
 use App\Models\Career;
 use App\Models\Library;
+use App\Models\Banner;
 use App\Observers\OfficeObserver;
 use App\Observers\TeamObserver;
 use App\Observers\NewsObserver;
@@ -19,6 +20,7 @@ use App\Observers\ServiceObserver;
 use App\Observers\AboutObserver;
 use App\Observers\CareerObserver;
 use App\Observers\LibraryObserver;
+use App\Observers\BannerObserver;
 
 use App\Support\MediaOptimizer;
 use Filament\Forms\Components\BaseFileUpload;
@@ -49,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
         About::observe(AboutObserver::class);
         Career::observe(CareerObserver::class);
         Library::observe(LibraryObserver::class);
+        Banner::observe(BannerObserver::class);
 
         // Admin uploads: ->optimizedImage(maxWidth, maxHeight) / ->optimizedPdf() shrink files before storing.
         FileUpload::macro('optimizedImage', function (int $maxWidth = 1600, ?int $maxHeight = null) {

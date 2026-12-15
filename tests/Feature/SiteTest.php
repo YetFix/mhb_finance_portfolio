@@ -265,4 +265,12 @@ class SiteTest extends TestCase
             $this->get($url)->assertDontSee('gmail');
         }
     }
+
+    public function test_header_has_whatsapp_button_that_can_be_switched_off(): void
+    {
+        $this->get('/')->assertOk()->assertSee('https://wa.me/' . config('company.whatsapp') . '?text=Hello%20MHBCon', false);
+
+        config(['company.whatsapp' => '']);
+        $this->get('/')->assertOk()->assertDontSee('wa.me', false);
+    }
 }

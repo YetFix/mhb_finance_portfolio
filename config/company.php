@@ -22,6 +22,9 @@ return [
     'objective' => 'To turn complex financial and regulatory matters into clear, practical business solutions.',
 
     'phones' => ['01719336566', '01952018340'],
+    // WhatsApp number, digits only with country code. Leave empty to hide the WhatsApp buttons.
+    'whatsapp' => '8801719336566',
+    'whatsapp_text' => 'Hello MHBCon, I would like a free consultation.',
     'email' => 'business@mhbcon.com',
     'address' => '150 Motijheel C/A, Nahar Mansion (1st Floor), Suite # B3, Dhaka-1000',
     // Shown as "Last updated" on the Terms and Privacy pages; change when either text changes.
